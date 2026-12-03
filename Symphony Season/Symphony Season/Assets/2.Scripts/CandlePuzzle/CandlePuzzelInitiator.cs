@@ -12,8 +12,12 @@ public class CandlePuzzelInitiator : MonoBehaviour
     [SerializeField] private PlayerSettings playerSettings;
     [SerializeField] private PlayerFollower playerSprites;
 
+    [SerializeField] private MetronomeScript metronome;
+    [SerializeField] private CandlePuzzelManager manager;
+
     [Header("-------------- Objects")]
     [SerializeField] private string environmentSceneName;
+    private CandleScript[] candles;
 
     [Header("-------------- Scriptable Objects")]
     [SerializeField] private LevelHolder levelHolder;
@@ -36,6 +40,29 @@ public class CandlePuzzelInitiator : MonoBehaviour
         playerSprites.ToggleHolding(0f);
 
         agent.speed = playerSettings.moveSpeed;
+
+        //set timeDifferenceAllowance according to bpm
+        switch(metronome.bpm)
+        {
+            case >= 120:
+                manager.timeDifferenceAllowance = 0.08f; break;
+            case >= 90:
+                manager.timeDifferenceAllowance = 0.09f; break;
+            case >= 60:
+                manager.timeDifferenceAllowance = 0.10f; break;
+            case < 60:
+                manager.timeDifferenceAllowance = 0.11f; break;
+        }
+
+        //find every candle and assign metronome & manager
+        candles = FindObjectsByType<CandleScript>(FindObjectsSortMode.None);
+        foreach(CandleScript c in candles)
+        {
+            c.puzzelManager = manager;
+            c.metronome = metronome;
+        }
+        manager.candles = candles;
+
         await Task.Yield();
     }
 

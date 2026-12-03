@@ -37,7 +37,7 @@ public class VictoryTrigger : MonoBehaviour
 
             playerData.allowedToMove = false;      //so it doesn't try to calculate position on navmesh
             playerAgent.enabled = false;        //so the player can move off the navmesh
-            playerMover.StartMoving(true);
+            playerMover.MoveTo(0);
             playerData.isMoving = true;
             playerData.destination = playerMover.targetPos;
         }

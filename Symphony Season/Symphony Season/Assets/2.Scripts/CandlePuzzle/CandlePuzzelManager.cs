@@ -1,15 +1,21 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class CandlePuzzelManager : MonoBehaviour
 {
-    [SerializeField] private List<CandleScript> candles;
+    [Header("-------------- Required Objects")]
+    [SerializeField] private GameObject doorObject;
 
+    [Header("-------------- Changeble Values")]
     public float timeDifferenceAllowance;  //hoeveel marge je hebt voor het klikken van de knoppen
+                                           // set in cp initiator, initialise classes
 
+    [Header("-------------- Background Values (do not change)")]
     public bool firstCandleOn;
+    public CandleScript[] candles;
 
-    public void ResetCandles() //called by reset btn in scene
+    public void ResetLevel() //called by reset btn in scene & on fail
     {
         foreach(CandleScript c in candles) 
         {
@@ -27,7 +33,7 @@ public class CandlePuzzelManager : MonoBehaviour
         }
     }
 
-    public void CheckIfCandlesOut()
+    public IEnumerator CheckIfCandlesOut()
     {
         foreach (CandleScript c in candles) 
         {
@@ -36,16 +42,33 @@ public class CandlePuzzelManager : MonoBehaviour
                 c.allowedTimer = false;     //stopt de timeAfterExtinguish timer
                 if (!c.hasBeenOn)      //has every candle been on before?
                 {
-                    Debug.Log("nog niet aan geweest");
+                    Debug.Log("nog niet aan geweest"); //----> feedback naar players
+                    ResetLevel();
                     break;
                 }
-                if (c.timeAfterExtinguish > timeDifferenceAllowance || c.timeAfterExtinguish == 0f)     //are they out at the same time?
+
+                if(c.timeAfterExtinguish == 0f)
                 {
-                    Debug.Log("te lang geleden of nog niet uit");
+                    c.allowedTimer = true;
+                    yield return new WaitForSecondsRealtime(timeDifferenceAllowance);
+                    c.allowedTimer = false;
+                    if (c.timeAfterExtinguish == 0f)
+                    {
+                        Debug.Log("nog niet uit");
+                        ResetLevel();
+                        break;
+                    }
+                }
+
+                if (c.timeAfterExtinguish > timeDifferenceAllowance)     //are they out at the same time?
+                {
+                    Debug.Log("te lang geleden");   //----> feedback naar players
+                    ResetLevel();
                     break;
                 }
                 //all candles are out at the same time and have been on before
                 Debug.Log("success");
+                doorObject.SetActive(false);
                 break;
             }
         }

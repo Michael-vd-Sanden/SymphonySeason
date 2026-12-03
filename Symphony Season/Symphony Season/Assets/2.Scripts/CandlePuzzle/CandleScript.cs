@@ -4,10 +4,10 @@ using UnityEngine;
 public class CandleScript : MonoBehaviour
 {
     [Header("-------------- Required Objects")]
-    [SerializeField] private CandlePuzzelManager puzzelManager;
-    [SerializeField] private MetronomeScript metronome;
+    public CandlePuzzelManager puzzelManager;
+    public MetronomeScript metronome;
     [SerializeField] private GameObject flame;
-    public GameObject igniteBtn, extinguishBtn;
+    public GameObject igniteBtn;
 
     [Header("-------------- Changeble Values")]
     public NoteTypes noteType;
@@ -31,7 +31,6 @@ public class CandleScript : MonoBehaviour
         isOn = true; hasBeenOn = true;
         flame.SetActive(true);
         igniteBtn.SetActive(false);
-        extinguishBtn.SetActive(true);
 
         metronome.CheckNoteTypeLength(this);
         puzzelManager.CandleTurnedOn(this);
@@ -43,29 +42,24 @@ public class CandleScript : MonoBehaviour
     {
         yield return new WaitForSecondsRealtime(timeOfNote);
         Debug.Log("Candle is burt out in: " + timeOfNote + " seconds");
-        if(isFirstCandle) { puzzelManager.CheckIfCandlesOut(); }
+        if(isFirstCandle) 
+        {
+            StartCoroutine(puzzelManager.CheckIfCandlesOut());
+        }
         TurnOff();
     }
 
-    public void TurnOff()   //called by extinguish button in scene, Flaming() & ResetCandles()
+    public void TurnOff() 
     {
         isOn = false;
         flame.SetActive(false);
         igniteBtn.SetActive(true);
-        extinguishBtn.SetActive(false);
-
-       /* while (hasBeenOn) 
-        {
-            timeAfterExtinguish += Time.deltaTime;
-            if (timeAfterExtinguish > puzzelManager.timeDifferenceAllowance) break;
-        }*/
     }
 
     public void ResetCandle()
     {
         isOn = false;
         flame.SetActive(false);
-        extinguishBtn.SetActive(false);
         hasBeenOn = false;
         timeAfterExtinguish = 0f;
         isFirstCandle = false;

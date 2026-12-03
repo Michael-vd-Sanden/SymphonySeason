@@ -13,6 +13,5 @@ public class CheckCandleTrigger : MonoBehaviour
     private void OnTriggerExit(Collider other)
     {
         candle.igniteBtn.SetActive(false);
-        candle.extinguishBtn.SetActive(false);
     }
 }

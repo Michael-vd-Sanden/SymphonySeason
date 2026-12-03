@@ -320,6 +320,7 @@ MonoBehaviour:
   moveSpeed: 1
   positions:
   - {x: 10, y: 1, z: 0}
+  allowedOffset: 0.1
   isMoving: 0
   pos: 0
   currentPos: {x: 0, y: 0, z: 0}
