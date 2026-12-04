@@ -11,6 +11,7 @@ public class CandlePuzzelInitiator : MonoBehaviour
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] private PlayerSettings playerSettings;
     [SerializeField] private PlayerFollower playerSprites;
+    [SerializeField] private PlayerEnter playerEnter;
 
     [SerializeField] private MetronomeScript metronome;
     [SerializeField] private CandlePuzzelManager manager;
@@ -30,6 +31,8 @@ public class CandlePuzzelInitiator : MonoBehaviour
 
         levelHolder.newSceneHasLoaded = true;
         curtainTransition.SetTrigger();
+
+        playerEnter.MovePlayer(1);
     }
 
     private async Task InitializeClasses() //every start and awake function that has to do with setting things

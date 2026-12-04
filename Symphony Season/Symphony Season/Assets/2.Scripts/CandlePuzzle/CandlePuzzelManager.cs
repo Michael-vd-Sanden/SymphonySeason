@@ -6,10 +6,13 @@ public class CandlePuzzelManager : MonoBehaviour
 {
     [Header("-------------- Required Objects")]
     [SerializeField] private GameObject doorObject;
+    [SerializeField] private VictoryTrigger victoryTrigger;
+    [SerializeField] private MetronomeScript metronome;
 
     [Header("-------------- Changeble Values")]
     public float timeDifferenceAllowance;  //hoeveel marge je hebt voor het klikken van de knoppen
                                            // set in cp initiator, initialise classes
+    [SerializeField] private float waitTimeAfterFinish; //hoeveel tijd zit tussen het aanlopen vd player naar het dichtgaan van het doek
 
     [Header("-------------- Background Values (do not change)")]
     public bool firstCandleOn;
@@ -69,6 +72,8 @@ public class CandlePuzzelManager : MonoBehaviour
                 //all candles are out at the same time and have been on before
                 Debug.Log("success");
                 doorObject.SetActive(false);
+                StartCoroutine(victoryTrigger.Victory(waitTimeAfterFinish));
+                metronome.metronomeIsActive = false;
                 break;
             }
         }

@@ -3,6 +3,7 @@ using UnityEngine;
 public class MoveObject : MonoBehaviour
 {
     [Header("-------------- Changeble Values")]
+    [SerializeField] private float startMoveSpeed = 1.0f;
     [SerializeField] private float moveSpeed = 1.0f;
     [SerializeField] private Vector3[] positions;
     [SerializeField] private float allowedOffset;
@@ -26,7 +27,7 @@ public class MoveObject : MonoBehaviour
                 && currentPos.x < targetPos.x + allowedOffset && currentPos.y < targetPos.y + allowedOffset) 
             { 
                 isMoving = false;
-                moveSpeed = 1.0f;
+                moveSpeed = startMoveSpeed;
             }
         }
     }

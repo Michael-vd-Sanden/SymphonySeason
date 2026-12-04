@@ -27,19 +27,26 @@ public class VictoryTrigger : MonoBehaviour
     {
         if (other.tag == "Player")
         {
-            curtainCloser.SetTrigger();          //close curtain
-            nextLevelScreen.SetActive(true);
-
-            // TODO: 
-            // Save the player score with JSONHandler
-
-            isMoving = true;
-
-            playerData.allowedToMove = false;      //so it doesn't try to calculate position on navmesh
-            playerAgent.enabled = false;        //so the player can move off the navmesh
-            playerMover.MoveTo(0);
-            playerData.isMoving = true;
-            playerData.destination = playerMover.targetPos;
+            StartCoroutine(Victory(0f));
         }
+    }
+
+    public IEnumerator Victory(float waitTime)
+    {
+        // TODO: 
+        // Save the player score with JSONHandler
+
+        isMoving = true;
+
+        playerData.allowedToMove = false;      //so it doesn't try to calculate position on navmesh
+        playerAgent.enabled = false;        //so the player can move off the navmesh
+        playerMover.MoveTo(0);
+        playerData.isMoving = true;
+        playerData.destination = playerMover.targetPos;
+
+        yield return new WaitForSecondsRealtime(waitTime);
+
+        curtainCloser.SetTrigger();          //close curtain
+        nextLevelScreen.SetActive(true);
     }
 }
