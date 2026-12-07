@@ -4,13 +4,16 @@ using UnityEngine;
 public class CandleScript : MonoBehaviour
 {
     [Header("-------------- Required Objects")]
-    public CandlePuzzelManager puzzelManager;
-    public MetronomeScript metronome;
     [SerializeField] private GameObject flame;
     public GameObject igniteBtn;
+    public SpriteRenderer noteValueSpriteRenderer;
 
     [Header("-------------- Changeble Values")]
     public NoteTypes noteType;
+    
+    [Header("-------------- Set in Initiator (do not change)")]
+    public CandlePuzzelManager puzzelManager;
+    public MetronomeScript metronome;
 
     [Header("-------------- Background Values (do not change)")]
     public bool isOn;
@@ -65,5 +68,4 @@ public class CandleScript : MonoBehaviour
         isFirstCandle = false;
         allowedTimer = true;
     }
-
 }

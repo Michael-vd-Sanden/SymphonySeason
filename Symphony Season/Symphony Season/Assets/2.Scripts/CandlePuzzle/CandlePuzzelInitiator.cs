@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AI;
@@ -18,7 +19,11 @@ public class CandlePuzzelInitiator : MonoBehaviour
 
     [Header("-------------- Objects")]
     [SerializeField] private string environmentSceneName;
-    private CandleScript[] candles;
+    [SerializeField] private Sprite[] noteValueSprites;
+
+    [Header("-------------- Objects (do not assign)")]
+    [SerializeField] private List<SpriteRenderer> noteValueSpriteRenderers;
+    [SerializeField] private CandleScript[] candles;
 
     [Header("-------------- Scriptable Objects")]
     [SerializeField] private LevelHolder levelHolder;
@@ -59,12 +64,27 @@ public class CandlePuzzelInitiator : MonoBehaviour
 
         //find every candle and assign metronome & manager
         candles = FindObjectsByType<CandleScript>(FindObjectsSortMode.None);
-        foreach(CandleScript c in candles)
+        for(int i = 0; i < candles.Length; i++)
         {
-            c.puzzelManager = manager;
-            c.metronome = metronome;
+            candles[i].puzzelManager = manager;
+            candles[i].metronome = metronome;
+            noteValueSpriteRenderers.Add(candles[i].noteValueSpriteRenderer);
+
+            
+            NoteTypes n = candles[i].noteType;
+            
+            Sprite spr;
+            foreach (Sprite sp in noteValueSprites)
+            {
+                if (sp.name == n.ToString())
+                {
+                    spr = sp;
+                    noteValueSpriteRenderers[i].sprite = spr;
+                }
+            }
         }
         manager.candles = candles;
+
 
         await Task.Yield();
     }
