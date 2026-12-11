@@ -5,6 +5,7 @@ public class CandleScript : MonoBehaviour
 {
     [Header("-------------- Required Objects")]
     [SerializeField] private GameObject flame;
+    [SerializeField] private AudioSource flameSound;
     public GameObject igniteBtn;
     public SpriteRenderer noteValueSpriteRenderer;
 
@@ -27,6 +28,7 @@ public class CandleScript : MonoBehaviour
         {
             timeAfterExtinguish += Time.deltaTime;
         }
+        if(timeAfterExtinguish > 5f) { allowedTimer= false; }
     }
 
     public void TurnOn()    //called by ignite button in scene
@@ -34,6 +36,7 @@ public class CandleScript : MonoBehaviour
         isOn = true; hasBeenOn = true;
         flame.SetActive(true);
         igniteBtn.SetActive(false);
+        flameSound.Play();
 
         metronome.CheckNoteTypeLength(this);
         puzzelManager.CandleTurnedOn(this);
